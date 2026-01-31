@@ -18,3 +18,11 @@
 
 /* Enable caps-lock LED */
 #define CAPS_LOCK_LED_INDEX 45
+
+// These change how QMK decides a key is being held:
+// - CHORDAL_HOLD: Highly recommended. It uses an "opposite hand rule": if you press a mod-tap on one hand and a key on the same hand, it resolves as a tap (alpha). This effectively eliminates accidental mods from rolling fingers on the same hand.
+// - PERMISSIVE_HOLD: If you press a mod-tap, then tap and release another key within the tapping term, it forces the hold action. This is great for fast, intentional "cross-hand" combos but can increase misfires if your typing is messy.
+// - FLOW_TAP_TERM: Disables the hold behavior entirely if the key is pressed within a short window of a previous key. This creates a "flow" of taps during burst typing.
+
+#define CHORDAL_HOLD
+
